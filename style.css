@@ -1,0 +1,320 @@
+/* ============================================
+   MODERN CALCULATOR — style.css
+   A clean, premium dark-themed design
+   ============================================ */
+
+/* ---- 1. CSS Variables (Design Tokens) ---- */
+:root {
+  /* Color palette */
+  --bg-page:        #0d0f1a;          /* Deep dark page background      */
+  --bg-card:        rgba(255,255,255,0.05); /* Frosted glass card         */
+  --border-card:    rgba(255,255,255,0.12); /* Subtle card border         */
+  --shadow-card:    0 30px 80px rgba(0,0,0,0.6);
+
+  /* Button colors */
+  --btn-number-bg:  rgba(255,255,255,0.08);
+  --btn-number-hover: rgba(255,255,255,0.15);
+  --btn-function-bg: rgba(255,255,255,0.15);
+  --btn-function-hover: rgba(255,255,255,0.25);
+  --btn-operator-bg: rgba(99, 102, 241, 0.25);
+  --btn-operator-hover: rgba(99, 102, 241, 0.45);
+  --btn-equals-bg:  linear-gradient(135deg, #6366f1, #8b5cf6); /* Purple gradient */
+  --btn-equals-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+
+  /* Text colors */
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(255,255,255,0.5);
+  --text-accent:    #a5b4fc;   /* Light purple */
+
+  /* Sizes */
+  --calc-width:     360px;
+  --btn-radius:     18px;
+  --card-radius:    28px;
+
+  /* Transitions */
+  --transition:     0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ---- 2. Reset & Base ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+
+/* ---- 3. Animated Background Blobs ---- */
+/* These give the page a vibrant, lively feel */
+.page-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Blob positions and colors */
+.blob-1 {
+  width: 450px; height: 450px;
+  background: #6366f1;
+  top: -80px; left: -120px;
+  animation-delay: 0s;
+}
+.blob-2 {
+  width: 350px; height: 350px;
+  background: #8b5cf6;
+  bottom: -60px; right: -80px;
+  animation-delay: 3s;
+}
+.blob-3 {
+  width: 280px; height: 280px;
+  background: #06b6d4;   /* Cyan accent */
+  bottom: 80px; left: 60px;
+  animation-delay: 5s;
+}
+
+/* Gentle floating animation for the blobs */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1);   }
+  50%       { transform: translateY(30px) scale(1.05); }
+}
+
+
+/* ---- 4. Calculator Card ---- */
+.calculator {
+  position: relative;
+  width: var(--calc-width);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(30px);        /* Glassmorphism effect */
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: var(--shadow-card);
+  padding: 24px 20px 20px;
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+/* Slide-up entrance animation */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+
+/* ---- 5. Header (Title + Clock) ---- */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.calc-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.calc-clock {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;  /* Prevents layout shift in time */
+}
+
+
+/* ---- 6. Display Area ---- */
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 18px;
+  padding: 20px 20px 14px;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: 1px solid rgba(255,255,255,0.06);
+  word-break: break-all;
+}
+
+/* The main expression text */
+.expression {
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.1;
+  transition: font-size var(--transition);
+}
+
+/* Live result preview (shown before pressing =) */
+.result-preview {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  min-height: 24px;
+  margin-top: 4px;
+}
+
+
+/* ---- 7. Button Grid ---- */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 equal columns */
+  gap: 12px;
+}
+
+
+/* ---- 8. Base Button Style ---- */
+.btn {
+  position: relative;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+  /* Prevent text selection on rapid clicks */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Press animation — gives satisfying tactile feedback */
+.btn:active {
+  transform: scale(0.91);
+}
+
+
+/* ---- 9. Button Variants ---- */
+
+/* Number buttons (0–9 and .) */
+.btn-number {
+  background: var(--btn-number-bg);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.btn-number:hover {
+  background: var(--btn-number-hover);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Function buttons (AC, +/−, %) */
+.btn-function {
+  background: var(--btn-function-bg);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 18px;
+  color: var(--text-accent);
+}
+.btn-function:hover {
+  background: var(--btn-function-hover);
+}
+
+/* Operator buttons (÷ × − +) */
+.btn-operator {
+  background: var(--btn-operator-bg);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #c4b5fd;
+}
+.btn-operator:hover {
+  background: var(--btn-operator-hover);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* Active/selected operator highlight */
+.btn-operator.active-op {
+  background: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+}
+
+/* Equals button — the hero button */
+.btn-equals {
+  background: var(--btn-equals-bg);
+  border: none;
+  box-shadow: var(--btn-equals-shadow);
+  font-size: 26px;
+  font-weight: 600;
+}
+.btn-equals:hover {
+  box-shadow: 0 10px 40px rgba(99, 102, 241, 0.7);
+  transform: translateY(-2px);
+}
+
+/* 0 button spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 26px;
+}
+
+
+/* ---- 10. Ripple Effect on Click ---- */
+/* A small circle spreads out from where you tap */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.5s linear;
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+
+/* ---- 11. Error Shake Animation ---- */
+/* Plays when user divides by zero or gets an error */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+
+/* ---- 12. Responsive Design ---- */
+/* Scales down nicely on smaller screens */
+@media (max-width: 400px) {
+  :root { --calc-width: 95vw; }
+  .btn   { height: 60px; font-size: 18px; }
+  .expression { font-size: 34px; }
+}

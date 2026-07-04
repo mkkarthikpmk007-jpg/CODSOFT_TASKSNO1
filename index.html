@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta tags for SEO and responsiveness -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beautifully designed modern calculator built with HTML, CSS, and JavaScript." />
+  <title>Modern Calculator</title>
+
+  <!-- Google Font for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Main wrapper — centers the calculator on screen -->
+  <div class="page-wrapper">
+
+    <!-- Animated background blobs for visual depth -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ===== CALCULATOR CARD ===== -->
+    <div class="calculator" id="calculator">
+
+      <!-- Header: shows app name and a small live clock -->
+      <div class="calc-header">
+        <span class="calc-title">Calculator</span>
+        <span class="calc-clock" id="clock">00:00</span>
+      </div>
+
+      <!-- Display section: shows the expression and result -->
+      <div class="display" id="display">
+        <div class="expression" id="expression">0</div>
+        <div class="result-preview" id="resultPreview"></div>
+      </div>
+
+      <!-- ===== BUTTON GRID ===== -->
+      <div class="button-grid">
+
+        <!-- Row 1: Clear, +/- toggle, Percent, Divide -->
+        <button class="btn btn-function" id="btn-clear"    onclick="clearAll()">AC</button>
+        <button class="btn btn-function" id="btn-toggle"   onclick="toggleSign()">+/−</button>
+        <button class="btn btn-function" id="btn-percent"  onclick="applyPercent()">%</button>
+        <button class="btn btn-operator" id="btn-divide"   onclick="inputOperator('÷')">÷</button>
+
+        <!-- Row 2: 7, 8, 9, Multiply -->
+        <button class="btn btn-number"   id="btn-7"        onclick="inputDigit('7')">7</button>
+        <button class="btn btn-number"   id="btn-8"        onclick="inputDigit('8')">8</button>
+        <button class="btn btn-number"   id="btn-9"        onclick="inputDigit('9')">9</button>
+        <button class="btn btn-operator" id="btn-multiply" onclick="inputOperator('×')">×</button>
+
+        <!-- Row 3: 4, 5, 6, Subtract -->
+        <button class="btn btn-number"   id="btn-4"        onclick="inputDigit('4')">4</button>
+        <button class="btn btn-number"   id="btn-5"        onclick="inputDigit('5')">5</button>
+        <button class="btn btn-number"   id="btn-6"        onclick="inputDigit('6')">6</button>
+        <button class="btn btn-operator" id="btn-subtract" onclick="inputOperator('−')">−</button>
+
+        <!-- Row 4: 1, 2, 3, Add -->
+        <button class="btn btn-number"   id="btn-1"        onclick="inputDigit('1')">1</button>
+        <button class="btn btn-number"   id="btn-2"        onclick="inputDigit('2')">2</button>
+        <button class="btn btn-number"   id="btn-3"        onclick="inputDigit('3')">3</button>
+        <button class="btn btn-operator" id="btn-add"      onclick="inputOperator('+')">+</button>
+
+        <!-- Row 5: 0 (wide), Decimal, Equals -->
+        <button class="btn btn-number btn-zero" id="btn-0" onclick="inputDigit('0')">0</button>
+        <button class="btn btn-number"   id="btn-dot"      onclick="inputDecimal()">.</button>
+        <button class="btn btn-equals"   id="btn-equals"   onclick="calculate()">=</button>
+
+      </div>
+      <!-- END BUTTON GRID -->
+
+    </div>
+    <!-- END CALCULATOR CARD -->
+
+  </div>
+  <!-- END PAGE WRAPPER -->
+
+  <!-- Link to our JavaScript logic -->
+  <script src="script.js"></script>
+
+</body>
+</html>
